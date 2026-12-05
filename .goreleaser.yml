@@ -9,8 +9,8 @@ includes:
 variables:
   main: "./cmd/soft"
   binary_name: soft
-  description: "A tasty, self-hostable Git server for the command line🍦"
-  github_url: "https://github.com/charmbracelet/soft-serve"
-  maintainer: "Ayman Bagabas <ayman@charm.sh>"
-  brew_commit_author_name: "Ayman Bagabas"
-  brew_commit_author_email: "ayman@charm.sh"
+  description: "Fork of the mighty, self-hostable Git server for the command line."
+  github_url: "https://github.com/fire833/soft-serve"
+  maintainer: "Kendall Tauser <ayman@charm.sh>"
+  brew_commit_author_name: "Kendall Tauser"
+  brew_commit_author_email: "kttpsy@gmail.com"

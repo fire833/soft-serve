@@ -1,12 +1,5 @@
-# Sunsetting Soft Serve
 
-To continue innovating in this space and supporting our most important work, we’ve sunset Soft Serve. The code will continue to be open source and publicly available. No further security updates will be applied. If you love this project and would like to maintain a fork, please do.
-
-Thank you to everyone who has supported and contributed to Soft Serve over the years. We appreciate you.
-
-***
-
-# Soft Serve
+# A fork of Soft Serve
 
 <p>
     <img style="width: 451px" src="https://stuff.charm.sh/soft-serve/soft-serve-header.png?0" alt="A nice rendering of some melting ice cream with the words ‘Charm Soft Serve’ next to it"><br>
@@ -15,6 +8,8 @@ Thank you to everyone who has supported and contributed to Soft Serve over the y
     <a href="https://github.com/charmbracelet/soft-serve/actions"><img src="https://github.com/charmbracelet/soft-serve/workflows/build/badge.svg" alt="Build Status"></a>
     <a href="https://nightly.link/charmbracelet/soft-serve/workflows/nightly/main"><img src="https://shields.io/badge/-Nightly%20Builds-orange?logo=hackthebox&logoColor=fff&style=appveyor"/></a>
 </p>
+
+This is a fork of the original, now sunset [soft-serve](https://github.com/charmbracelet/soft-serve). I don't have a real plan for this fork of the project, I just hope to keep it up to date and maintain it for as long as possible.
 
 A tasty, self-hostable Git server for the command line. 🍦
 
