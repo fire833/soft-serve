@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/charmbracelet/soft-serve/pkg/config"
-	"github.com/charmbracelet/soft-serve/pkg/db"
-	"github.com/charmbracelet/soft-serve/pkg/lfs"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
-	"github.com/charmbracelet/soft-serve/pkg/storage"
-	"github.com/charmbracelet/soft-serve/pkg/store"
+	"github.com/fire833/soft-serve/pkg/config"
+	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/lfs"
+	"github.com/fire833/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/storage"
+	"github.com/fire833/soft-serve/pkg/store"
 )
 
 // StoreRepoMissingLFSObjects stores missing LFS objects for a repository.

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/soft-serve/pkg/access"
-	"github.com/charmbracelet/soft-serve/pkg/git"
+	"github.com/fire833/soft-serve/pkg/access"
+	"github.com/fire833/soft-serve/pkg/git"
 )
 
 // TestAuthorize pins the decision order for every kind of caller against

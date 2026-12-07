@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/soft-serve/pkg/access"
-	"github.com/charmbracelet/soft-serve/pkg/db"
-	"github.com/charmbracelet/soft-serve/pkg/db/models"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
-	"github.com/charmbracelet/soft-serve/pkg/sshutils"
-	"github.com/charmbracelet/soft-serve/pkg/utils"
+	"github.com/fire833/soft-serve/pkg/access"
+	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/db/models"
+	"github.com/fire833/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/sshutils"
+	"github.com/fire833/soft-serve/pkg/utils"
 	"golang.org/x/crypto/ssh"
 )
 

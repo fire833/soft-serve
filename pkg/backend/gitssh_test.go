@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/soft-serve/pkg/config"
-	"github.com/charmbracelet/soft-serve/pkg/ssrf"
+	"github.com/fire833/soft-serve/pkg/config"
+	"github.com/fire833/soft-serve/pkg/ssrf"
 )
 
 func TestGitSSHCommandEnv(t *testing.T) {

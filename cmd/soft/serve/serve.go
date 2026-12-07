@@ -11,11 +11,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/charmbracelet/soft-serve/cmd"
-	"github.com/charmbracelet/soft-serve/pkg/backend"
-	"github.com/charmbracelet/soft-serve/pkg/config"
-	"github.com/charmbracelet/soft-serve/pkg/db"
-	"github.com/charmbracelet/soft-serve/pkg/db/migrate"
+	"github.com/fire833/soft-serve/cmd"
+	"github.com/fire833/soft-serve/pkg/backend"
+	"github.com/fire833/soft-serve/pkg/config"
+	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/db/migrate"
 	"github.com/spf13/cobra"
 )
 

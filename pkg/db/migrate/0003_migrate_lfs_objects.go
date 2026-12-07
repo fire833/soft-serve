@@ -7,9 +7,9 @@ import (
 	"strconv"
 
 	"charm.land/log/v2"
-	"github.com/charmbracelet/soft-serve/pkg/config"
-	"github.com/charmbracelet/soft-serve/pkg/db"
-	"github.com/charmbracelet/soft-serve/pkg/db/models"
+	"github.com/fire833/soft-serve/pkg/config"
+	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/db/models"
 )
 
 const (

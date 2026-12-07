@@ -5,12 +5,12 @@ import (
 	"encoding/json"
 
 	"charm.land/log/v2"
-	"github.com/charmbracelet/soft-serve/pkg/db"
-	"github.com/charmbracelet/soft-serve/pkg/db/models"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
-	"github.com/charmbracelet/soft-serve/pkg/store"
-	"github.com/charmbracelet/soft-serve/pkg/utils"
-	"github.com/charmbracelet/soft-serve/pkg/webhook"
+	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/db/models"
+	"github.com/fire833/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/store"
+	"github.com/fire833/soft-serve/pkg/utils"
+	"github.com/fire833/soft-serve/pkg/webhook"
 	"github.com/google/uuid"
 )
 

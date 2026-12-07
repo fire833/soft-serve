@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/charmbracelet/soft-serve/git"
-	"github.com/charmbracelet/soft-serve/pkg/access"
-	"github.com/charmbracelet/soft-serve/pkg/ui/common"
-	"github.com/charmbracelet/soft-serve/pkg/ui/styles"
+	"github.com/fire833/soft-serve/git"
+	"github.com/fire833/soft-serve/pkg/access"
+	"github.com/fire833/soft-serve/pkg/ui/common"
+	"github.com/fire833/soft-serve/pkg/ui/styles"
 	"github.com/spf13/cobra"
 )
 

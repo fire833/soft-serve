@@ -44,8 +44,7 @@ services:
     restart: unless-stopped
 ```
 
-[docker]: https://hub.docker.com/r/charmcli/soft-serve
-[ghcr]: https://github.com/charmbracelet/soft-serve/pkgs/container/soft-serve
+[ghcr]: https://github.com/fire833/soft-serve/pkgs/container/soft-serve
 
 
 > **Warning**

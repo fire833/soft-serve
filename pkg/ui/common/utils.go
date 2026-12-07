@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/charmbracelet/soft-serve/pkg/utils"
+	"github.com/fire833/soft-serve/pkg/utils"
 	"github.com/muesli/reflow/truncate"
 )
 

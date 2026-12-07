@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/soft-serve/git"
-	"github.com/charmbracelet/soft-serve/pkg/db"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
-	"github.com/charmbracelet/soft-serve/pkg/ssrf"
+	"github.com/fire833/soft-serve/git"
+	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/ssrf"
 	"github.com/matryer/is"
 )
 

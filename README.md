@@ -3,9 +3,9 @@
 
 <p>
     <img style="width: 451px" src="https://stuff.charm.sh/soft-serve/soft-serve-header.png?0" alt="A nice rendering of some melting ice cream with the words ‘Charm Soft Serve’ next to it"><br>
-    <a href="https://github.com/charmbracelet/soft-serve/releases"><img src="https://img.shields.io/github/release/charmbracelet/soft-serve.svg" alt="Latest Release"></a>
-    <a href="https://pkg.go.dev/github.com/charmbracelet/soft-serve?tab=doc"><img src="https://godoc.org/github.com/golang/gddo?status.svg" alt="GoDoc"></a>
-    <a href="https://github.com/charmbracelet/soft-serve/actions"><img src="https://github.com/charmbracelet/soft-serve/workflows/build/badge.svg" alt="Build Status"></a>
+    <a href="https://github.com/fire833/soft-serve/releases"><img src="https://img.shields.io/github/release/charmbracelet/soft-serve.svg" alt="Latest Release"></a>
+    <a href="https://pkg.go.dev/github.com/fire833/soft-serve?tab=doc"><img src="https://godoc.org/github.com/golang/gddo?status.svg" alt="GoDoc"></a>
+    <a href="https://github.com/fire833/soft-serve/actions"><img src="https://github.com/fire833/soft-serve/workflows/build/badge.svg" alt="Build Status"></a>
     <a href="https://nightly.link/charmbracelet/soft-serve/workflows/nightly/main"><img src="https://shields.io/badge/-Nightly%20Builds-orange?logo=hackthebox&logoColor=fff&style=appveyor"/></a>
 </p>
 
@@ -92,17 +92,17 @@ You can also download a binary from the [releases][releases] page. Packages are
 available in Alpine, Debian, and RPM formats. Binaries are available for Linux,
 macOS, and Windows.
 
-[releases]: https://github.com/charmbracelet/soft-serve/releases
+[releases]: https://github.com/fire833/soft-serve/releases
 
 Or just install it with `go`:
 
 ```bash
-go install github.com/charmbracelet/soft-serve/cmd/soft@latest
+go install github.com/fire833/soft-serve/cmd/soft@latest
 ```
 
 A [Docker image][docker] is also available.
 
-[docker]: https://github.com/charmbracelet/soft-serve/blob/main/docker.md
+[docker]: https://github.com/fire833/soft-serve/blob/main/docker.md
 
 ## Setting up a server
 
@@ -152,7 +152,7 @@ Check out [Systemd][systemd] on how to run Soft Serve as a service using
 Systemd. Soft Serve packages in our Apt/Yum repositories come with Systemd
 service units.
 
-[systemd]: https://github.com/charmbracelet/soft-serve/blob/main/systemd.md
+[systemd]: https://github.com/fire833/soft-serve/blob/main/systemd.md
 
 ### Server Configuration
 
@@ -660,7 +660,7 @@ git push charm main
 You can also *import* repositories from any public remote. Use the `repo import` command.
 
 ```sh
-ssh -p 23231 localhost repo import soft-serve https://github.com/charmbracelet/soft-serve
+ssh -p 23231 localhost repo import soft-serve https://github.com/fire833/soft-serve
 ```
 
 Use `--mirror` or `-m` to mark the repository as a *pull* mirror.
@@ -897,7 +897,7 @@ If you’re curious about the inner workings of this problem have a look at:
 
 See [contributing][contribute].
 
-[contribute]: https://github.com/charmbracelet/soft-serve/contribute
+[contribute]: https://github.com/fire833/soft-serve/contribute
 
 ## Feedback
 
@@ -909,7 +909,7 @@ We’d love to hear your thoughts on this project. Feel free to drop us a note!
 
 ## License
 
-[MIT](https://github.com/charmbracelet/soft-serve/raw/main/LICENSE)
+[MIT](https://github.com/fire833/soft-serve/raw/main/LICENSE)
 
 ---
 

@@ -1,4 +1,4 @@
-module github.com/charmbracelet/soft-serve
+module github.com/fire833/soft-serve
 
 go 1.27.3
 

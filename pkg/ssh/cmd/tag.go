@@ -2,10 +2,10 @@ package cmd
 
 import (
 	"charm.land/log/v2"
-	"github.com/charmbracelet/soft-serve/git"
-	"github.com/charmbracelet/soft-serve/pkg/access"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
-	"github.com/charmbracelet/soft-serve/pkg/webhook"
+	"github.com/fire833/soft-serve/git"
+	"github.com/fire833/soft-serve/pkg/access"
+	"github.com/fire833/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/webhook"
 	"github.com/spf13/cobra"
 )
 

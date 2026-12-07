@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"charm.land/log/v2"
-	"github.com/charmbracelet/soft-serve/pkg/config"
-	"github.com/charmbracelet/soft-serve/pkg/jwk"
-	"github.com/charmbracelet/soft-serve/pkg/lfs"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/config"
+	"github.com/fire833/soft-serve/pkg/jwk"
+	"github.com/fire833/soft-serve/pkg/lfs"
+	"github.com/fire833/soft-serve/pkg/proto"
 	"github.com/golang-jwt/jwt/v5"
 )
 

@@ -3,8 +3,8 @@ package cmd
 import (
 	"strconv"
 
-	"github.com/charmbracelet/soft-serve/pkg/access"
-	"github.com/charmbracelet/soft-serve/pkg/backend"
+	"github.com/fire833/soft-serve/pkg/access"
+	"github.com/fire833/soft-serve/pkg/backend"
 	"github.com/spf13/cobra"
 )
 

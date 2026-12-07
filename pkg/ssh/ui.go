@@ -7,14 +7,14 @@ import (
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/soft-serve/git"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
-	"github.com/charmbracelet/soft-serve/pkg/ui/common"
-	"github.com/charmbracelet/soft-serve/pkg/ui/components/footer"
-	"github.com/charmbracelet/soft-serve/pkg/ui/components/header"
-	"github.com/charmbracelet/soft-serve/pkg/ui/components/selector"
-	"github.com/charmbracelet/soft-serve/pkg/ui/pages/repo"
-	"github.com/charmbracelet/soft-serve/pkg/ui/pages/selection"
+	"github.com/fire833/soft-serve/git"
+	"github.com/fire833/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/ui/common"
+	"github.com/fire833/soft-serve/pkg/ui/components/footer"
+	"github.com/fire833/soft-serve/pkg/ui/components/header"
+	"github.com/fire833/soft-serve/pkg/ui/components/selector"
+	"github.com/fire833/soft-serve/pkg/ui/pages/repo"
+	"github.com/fire833/soft-serve/pkg/ui/pages/selection"
 )
 
 type page int

@@ -1,7 +1,7 @@
 package webhook
 
 import (
-	"github.com/charmbracelet/soft-serve/pkg/ssrf"
+	"github.com/fire833/soft-serve/pkg/ssrf"
 )
 
 // Error aliases for backward compatibility.

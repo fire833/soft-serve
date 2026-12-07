@@ -3,7 +3,7 @@ package proto
 import (
 	"time"
 
-	"github.com/charmbracelet/soft-serve/git"
+	"github.com/fire833/soft-serve/git"
 )
 
 // Repository is a Git repository interface.

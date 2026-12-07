@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"github.com/charmbracelet/keygen"
-	"github.com/charmbracelet/soft-serve/pkg/access"
-	"github.com/charmbracelet/soft-serve/pkg/backend"
-	"github.com/charmbracelet/soft-serve/pkg/config"
-	"github.com/charmbracelet/soft-serve/pkg/jwk"
-	"github.com/charmbracelet/soft-serve/pkg/proto"
+	"github.com/fire833/soft-serve/pkg/access"
+	"github.com/fire833/soft-serve/pkg/backend"
+	"github.com/fire833/soft-serve/pkg/config"
+	"github.com/fire833/soft-serve/pkg/jwk"
+	"github.com/fire833/soft-serve/pkg/proto"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/matryer/is"
 )
