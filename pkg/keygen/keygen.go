@@ -27,7 +27,12 @@ const (
 	RSA     KeyType = "rsa"
 	Ed25519 KeyType = "ed25519"
 	ECDSA   KeyType = "ecdsa"
+	// The ML-DSA-44 and Ed25519 composite key type (ssh-mldsa44-ed25519)
+	MLDSA44Ed25519 KeyType = "mldsa44-ed25519"
 )
+
+// KeyTypes lists every supported key type.
+var KeyTypes = []KeyType{Ed25519, MLDSA44Ed25519, ECDSA, RSA}
 
 // String implements the Stringer interface for KeyType.
 func (k KeyType) String() string {
@@ -116,7 +121,7 @@ func WithPassphrase(passphrase string) Option {
 }
 
 // WithKeyType sets the key type for the key pair.
-// Available key types are RSA, Ed25519, and ECDSA.
+// Available key types are listed in KeyTypes.
 func WithKeyType(keyType KeyType) Option {
 	return func(s *KeyPair) {
 		s.keyType = keyType
@@ -200,6 +205,12 @@ func New(path string, opts ...Option) (*KeyPair, error) {
 		case *ed25519.PrivateKey:
 			s.keyType = Ed25519
 			s.privateKey = k
+		case *ssh.CompositePrivateKey:
+			if k.Algorithm() != ssh.KeyAlgoMLDSA44Ed25519 {
+				return nil, ErrUnsupportedKeyType{keyType: k.Algorithm()}
+			}
+			s.keyType = MLDSA44Ed25519
+			s.privateKey = k
 		default:
 			return nil, ErrUnsupportedKeyType{keyType: fmt.Sprintf("%T", k)}
 		}
@@ -214,6 +225,8 @@ func New(path string, opts ...Option) (*KeyPair, error) {
 		err = s.generateRSAKeys(s.rsaBitSize)
 	case ECDSA:
 		err = s.generateECDSAKeys(s.ec)
+	case MLDSA44Ed25519:
+		err = s.generateMLDSA44Ed25519Keys()
 	default:
 		return nil, ErrUnsupportedKeyType{keyType: string(s.keyType)}
 	}
@@ -232,7 +245,7 @@ func New(path string, opts ...Option) (*KeyPair, error) {
 // PrivateKey returns the unencrypted crypto.PrivateKey.
 func (s *KeyPair) PrivateKey() crypto.PrivateKey {
 	switch s.keyType {
-	case RSA, Ed25519, ECDSA:
+	case RSA, Ed25519, ECDSA, MLDSA44Ed25519:
 		return s.privateKey
 	default:
 		return nil
@@ -246,6 +259,7 @@ var (
 	_ crypto.Signer = (*rsa.PrivateKey)(nil)
 	_ crypto.Signer = (*ecdsa.PrivateKey)(nil)
 	_ crypto.Signer = (*ed25519.PrivateKey)(nil)
+	_ crypto.Signer = (*ssh.CompositePrivateKey)(nil)
 )
 
 // Signer returns an ssh.Signer for the key pair.
@@ -276,6 +290,12 @@ func (s *KeyPair) cryptoPublicKey() crypto.PublicKey {
 		return key.Public()
 	case ECDSA:
 		key, ok := s.privateKey.(*ecdsa.PrivateKey)
+		if !ok {
+			return nil
+		}
+		return key.Public()
+	case MLDSA44Ed25519:
+		key, ok := s.privateKey.(*ssh.CompositePrivateKey)
 		if !ok {
 			return nil
 		}
@@ -356,7 +376,7 @@ func (s *KeyPair) pemBlock(passphrase []byte) (*pem.Block, error) {
 		return nil, ErrMissingSSHKeys
 	}
 	switch s.keyType {
-	case RSA, Ed25519, ECDSA:
+	case RSA, Ed25519, ECDSA, MLDSA44Ed25519:
 		if len(passphrase) > 0 {
 			return ssh.MarshalPrivateKeyWithPassphrase(key, "", passphrase) //nolint:wrapcheck
 		}
@@ -378,7 +398,18 @@ func (s *KeyPair) generateEd25519Keys() error {
 	return nil
 }
 
-// generateEd25519Keys creates a pair of EdD25519 keys for SSH auth.
+// generateMLDSA44Ed25519Keys creates an ML-DSA-44 and Ed25519 composite key
+// pair for SSH auth.
+func (s *KeyPair) generateMLDSA44Ed25519Keys() error {
+	privateKey, err := ssh.GenerateCompositeKey(ssh.KeyAlgoMLDSA44Ed25519)
+	if err != nil {
+		return err //nolint:wrapcheck
+	}
+	s.privateKey = privateKey
+	return nil
+}
+
+// generateECDSAKeys creates a pair of ECDSA keys for SSH auth.
 func (s *KeyPair) generateECDSAKeys(curve elliptic.Curve) error {
 	// Generate keys
 	privateKey, err := ecdsa.GenerateKey(curve, rand.Reader)

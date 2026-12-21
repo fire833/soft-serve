@@ -46,7 +46,7 @@ func nilTest(t testing.TB, kp *KeyPair) {
 }
 
 func TestNilKeyPair(t *testing.T) {
-	for _, kt := range []KeyType{RSA, Ed25519, ECDSA} {
+	for _, kt := range KeyTypes {
 		t.Run(fmt.Sprintf("test nil key pair for %s", kt), func(t *testing.T) {
 			kp, err := New("", WithKeyType(kt))
 			if err != nil {
@@ -58,7 +58,7 @@ func TestNilKeyPair(t *testing.T) {
 }
 
 func TestNilKeyPairWithPassphrase(t *testing.T) {
-	for _, kt := range []KeyType{RSA, Ed25519, ECDSA} {
+	for _, kt := range KeyTypes {
 		t.Run(fmt.Sprintf("test nil key pair for %s", kt), func(t *testing.T) {
 			kp, err := New("", WithKeyType(kt), WithPassphrase("test"))
 			if err != nil {
@@ -277,7 +277,7 @@ func TestGeneratePublicKeyWithEmptyDir(t *testing.T) {
 
 func TestGenerateKeyWithPassphrase(t *testing.T) {
 	ph := "testpass"
-	for _, keyType := range []KeyType{RSA, ECDSA, Ed25519} {
+	for _, keyType := range KeyTypes {
 		t.Run("test generate key with passphrase", func(t *testing.T) {
 			fp := filepath.Join(t.TempDir(), "testph")
 			_, err := New(fp, WithKeyType(keyType), WithPassphrase(ph), WithWrite())
@@ -319,7 +319,7 @@ func TestReadingKeyWithPassphrase(t *testing.T) {
 }
 
 func TestKeynameSuffix(t *testing.T) {
-	for _, keyType := range []KeyType{RSA, ECDSA, Ed25519} {
+	for _, keyType := range KeyTypes {
 		t.Run("test keyname suffix", func(t *testing.T) {
 			fp := filepath.Join(t.TempDir(), "testkey_"+keyType.String())
 			_, err := New(fp, WithKeyType(keyType), WithWrite())
