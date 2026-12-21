@@ -11,6 +11,6 @@ variables:
   binary_name: soft
   description: "Fork of the mighty, self-hostable Git server for the command line."
   github_url: "https://github.com/fire833/soft-serve"
-  maintainer: "Kendall Tauser <ayman@charm.sh>"
+  maintainer: "Kendall Tauser <kttpsy@gmail.com>"
   brew_commit_author_name: "Kendall Tauser"
   brew_commit_author_email: "kttpsy@gmail.com"
