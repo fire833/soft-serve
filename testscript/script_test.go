@@ -20,9 +20,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/keygen"
 	"github.com/fire833/soft-serve/pkg/config"
 	"github.com/fire833/soft-serve/pkg/db"
+	"github.com/fire833/soft-serve/pkg/keygen"
 	"github.com/fire833/soft-serve/pkg/test"
 	"github.com/rogpeppe/go-internal/testscript"
 	"github.com/spf13/cobra"

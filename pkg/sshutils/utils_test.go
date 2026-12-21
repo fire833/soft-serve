@@ -3,7 +3,7 @@ package sshutils
 import (
 	"testing"
 
-	"github.com/charmbracelet/keygen"
+	"github.com/fire833/soft-serve/pkg/keygen"
 	"golang.org/x/crypto/ssh"
 )
 

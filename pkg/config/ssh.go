@@ -3,7 +3,7 @@ package config
 import (
 	"errors"
 
-	"github.com/charmbracelet/keygen"
+	"github.com/fire833/soft-serve/pkg/keygen"
 )
 
 var (
