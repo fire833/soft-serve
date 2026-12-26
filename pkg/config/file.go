@@ -33,8 +33,25 @@ ssh:
   # This is the address that will be used to clone repositories.
   public_url: "{{ .SSH.PublicURL }}"
 
-  # The path to the SSH server's private key.
-  key_path: {{ .SSH.KeyPath }}
+  # The paths to the SSH server's host private keys, at most one per key
+  # type. Relative paths are under the data path. A key that does not exist
+  # is generated, its type read from the end of the file name:
+  # "mldsa44-ed25519", "ed25519", "ecdsa" or "rsa" (a trailing "_key" is
+  # ignored); any other name gets an ed25519 key. JSON web tokens are signed
+  # with the first ed25519 key. When the list is empty, the server uses:
+  #   - "ssh/soft_serve_host_mldsa44-ed25519"
+  #   - "ssh/soft_serve_host_ed25519"
+  host_key_paths:
+{{- range .SSH.HostKeyPaths }}
+    - "{{ . }}"
+{{- else }} []
+{{- end }}
+{{- if .SSH.KeyPath }}
+
+  # Deprecated: use host_key_paths. This key is served ahead of
+  # host_key_paths, and replaces the default ed25519 key when that is empty.
+  key_path: "{{ .SSH.KeyPath }}"
+{{- end }}
 
   # The path to the server's client private key. This key will be used to
   # authenticate the server to make git requests to ssh remotes.

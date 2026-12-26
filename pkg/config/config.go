@@ -38,8 +38,19 @@ type SSHConfig struct {
 	// PublicURL is the public URL of the SSH server.
 	PublicURL string `env:"PUBLIC_URL" yaml:"public_url"`
 
+	// HostKeyPaths are the paths to the SSH server's host private keys, at
+	// most one per key type. Missing keys are generated, with the type taken
+	// from the file name (see HostKeySigners). When empty, the server uses
+	// an ed25519 and an mldsa44-ed25519 key under <data_path>/ssh. Use
+	// Config.SSHHostKeyPaths for the paths actually served.
+	HostKeyPaths []string `env:"HOST_KEY_PATHS" yaml:"host_key_paths"`
+
 	// KeyPath is the path to the SSH server's private key.
-	KeyPath string `env:"KEY_PATH" yaml:"key_path"`
+	//
+	// Deprecated: Use HostKeyPaths. When set, this key is served ahead of
+	// HostKeyPaths, and if HostKeyPaths is empty it takes the place of the
+	// default ed25519 key.
+	KeyPath string `env:"KEY_PATH" yaml:"key_path,omitempty"`
 
 	// ClientKeyPath is the path to the server's client private key.
 	ClientKeyPath string `env:"CLIENT_KEY_PATH" yaml:"client_key_path"`
@@ -249,7 +260,7 @@ func (c *Config) Environ() []string {
 		fmt.Sprintf("SOFT_SERVE_SSH_ENABLED=%t", c.SSH.Enabled),
 		fmt.Sprintf("SOFT_SERVE_SSH_LISTEN_ADDR=%s", c.SSH.ListenAddr),
 		fmt.Sprintf("SOFT_SERVE_SSH_PUBLIC_URL=%s", c.SSH.PublicURL),
-		fmt.Sprintf("SOFT_SERVE_SSH_KEY_PATH=%s", c.SSH.KeyPath),
+		fmt.Sprintf("SOFT_SERVE_SSH_HOST_KEY_PATHS=%s", strings.Join(c.SSHHostKeyPaths(), ",")),
 		fmt.Sprintf("SOFT_SERVE_SSH_CLIENT_KEY_PATH=%s", c.SSH.ClientKeyPath),
 		fmt.Sprintf("SOFT_SERVE_SSH_CLIENT_STRICT_HOST_KEY_CHECKING=%s", c.SSH.ClientStrictHostKeyChecking),
 		fmt.Sprintf("SOFT_SERVE_SSH_CLIENT_ALLOWED_HOSTS=%s", strings.Join(c.SSH.ClientAllowedHosts, ",")),
@@ -289,6 +300,12 @@ func (c *Config) Environ() []string {
 
 	if c.AllowKeyless != nil {
 		envs = append(envs, fmt.Sprintf("SOFT_SERVE_ALLOW_KEYLESS=%t", *c.AllowKeyless))
+	}
+
+	// The deprecated key path is already part of SOFT_SERVE_SSH_HOST_KEY_PATHS
+	// above; pass it on only when set, for anything still reading it.
+	if c.SSH.KeyPath != "" {
+		envs = append(envs, fmt.Sprintf("SOFT_SERVE_SSH_KEY_PATH=%s", c.SSH.KeyPath))
 	}
 
 	return envs
@@ -423,8 +440,9 @@ func DefaultConfig() *Config {
 			Enabled:                     true,
 			ListenAddr:                  ":23231",
 			PublicURL:                   "ssh://localhost:23231",
-			KeyPath:                     filepath.Join("ssh", "soft_serve_host_ed25519"),
-			ClientKeyPath:               filepath.Join("ssh", "soft_serve_client_ed25519"),
+			// HostKeyPaths and the deprecated KeyPath stay empty so that
+			// SSHHostKeyPaths can tell a configured key from a default one.
+			ClientKeyPath:              filepath.Join("ssh", "soft_serve_client_ed25519"),
 			ClientStrictHostKeyChecking: StrictHostKeyCheckingAcceptNew,
 			MaxTimeout:                  0,
 			IdleTimeout:                 10 * 60, // 10 minutes
@@ -493,6 +511,16 @@ func (c *Config) Validate() error {
 
 	if c.SSH.KeyPath != "" && !filepath.IsAbs(c.SSH.KeyPath) {
 		c.SSH.KeyPath = filepath.Join(c.DataPath, c.SSH.KeyPath)
+	}
+
+	// Drop blanks so an empty env var does not read as one empty path.
+	c.SSH.HostKeyPaths = slices.DeleteFunc(slices.Clone(c.SSH.HostKeyPaths), func(s string) bool {
+		return strings.TrimSpace(s) == ""
+	})
+	for i, p := range c.SSH.HostKeyPaths {
+		if !filepath.IsAbs(p) {
+			c.SSH.HostKeyPaths[i] = filepath.Join(c.DataPath, p)
+		}
 	}
 
 	if c.SSH.ClientKeyPath != "" && !filepath.IsAbs(c.SSH.ClientKeyPath) {
