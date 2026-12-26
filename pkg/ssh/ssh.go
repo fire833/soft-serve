@@ -84,11 +84,25 @@ func NewSSHServer(ctx context.Context) (*SSHServer, error) {
 		),
 	}
 
+	if cfg.SSH.KeyPath != "" {
+		logger.Warn("ssh.key_path (SOFT_SERVE_SSH_KEY_PATH) is deprecated, use ssh.host_key_paths (SOFT_SERVE_SSH_HOST_KEY_PATHS)")
+	}
+
+	// Not wish.WithHostKeyPath: it takes a single key and generates missing
+	// ones with a keygen that knows nothing of ML-DSA.
+	hostKeys, err := config.HostKeySigners(cfg)
+	if err != nil {
+		return nil, err
+	}
+	for _, k := range hostKeys {
+		logger.Debug("host key", "type", k.PublicKey().Type(), "fingerprint", gossh.FingerprintSHA256(k.PublicKey()))
+	}
+
 	opts := []ssh.Option{
 		ssh.PublicKeyAuth(s.PublicKeyHandler),
 		ssh.KeyboardInteractiveAuth(s.KeyboardInteractiveHandler),
 		wish.WithAddress(cfg.SSH.ListenAddr),
-		wish.WithHostKeyPath(cfg.SSH.KeyPath),
+		withHostKeys(hostKeys),
 		wish.WithMiddleware(mw...),
 	}
 
@@ -127,6 +141,17 @@ func NewSSHServer(ctx context.Context) (*SSHServer, error) {
 	}
 
 	return s, nil
+}
+
+// withHostKeys adds every host key to the server, which offers clients one
+// key per key type.
+func withHostKeys(signers []gossh.Signer) ssh.Option {
+	return func(srv *ssh.Server) error {
+		for _, signer := range signers {
+			srv.AddHostKey(signer)
+		}
+		return nil
+	}
 }
 
 // ListenAndServe starts the SSH server.
